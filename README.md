@@ -49,20 +49,6 @@ Em desenvolvimento ativo. Pronto para demonstração e testes de carga.
 
 ---
 
-## 🎯 O que este README tem
-
-| Secção | Porquê |
-|---|---|
-| **Título + descrição** | Primeira coisa que alguém vê |
-| **O que faz** | Lista rápida das funcionalidades |
-| **Tempo real** | Destaca o SignalR (diferencial técnico) |
-| **Stack** | Mostra a arquitetura em 1 olhada |
-| **Como correr** | Qualquer pessoa consegue replicar |
-| **Repos relacionados** | Liga os 5 projetos entre si |
-| **Estado** | Deixa claro que é um projeto em andamento |
-
----
-
 ## 📋 Como aplicar
 
 ### Se escolheres a Opção A (pela web):
