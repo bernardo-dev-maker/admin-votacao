@@ -22,7 +22,7 @@ import type {
 import { session } from './session';
 import { formatNumber, formatDateTime } from '../lib/format';
 
-const API_URL = 'https://votacao-api-production.up.railway.app';
+const API_URL =  'https://localhost:44381';
 
 // ─── ApiError ───
 
@@ -93,6 +93,7 @@ export const api = {
     },
 
     // ── Daily Summary ──
+    // ── Daily Summary ──
     async getDailySummary(
         date?: string,
         operatorUserId?: string,
@@ -100,12 +101,16 @@ export const api = {
         const qs = new URLSearchParams();
         if (date) qs.set('date', date);
         if (operatorUserId) qs.set('operatorUserId', operatorUserId);
+
+        // Adiciona o fuso horário do utilizador
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        qs.set('timeZoneId', timeZone);
+
         const query = qs.toString();
         return request<DailySummary>(
             `/api/Finance/daily-summary${query ? '?' + query : ''}`,
         );
     },
-
 
     async criarEvento(dados: {
         name: string;
