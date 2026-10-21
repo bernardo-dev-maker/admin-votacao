@@ -22,7 +22,7 @@ import type {
 import { session } from './session';
 import { formatNumber, formatDateTime } from '../lib/format';
 
-const API_URL =  'https://localhost:44381';
+const API_URL =  'https://votacao-api-production.up.railway.app';
 
 // ─── ApiError ───
 
