@@ -277,6 +277,11 @@ export const api = {
         if (params.end) qs.set('end', params.end);
         if (params.userId) qs.set('userId', params.userId);
         if (params.eventId) qs.set('eventId', params.eventId);
+
+        // Adiciona o fuso horário dinâmico da máquina do operador
+        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        qs.set('timeZoneId', timeZone);
+
         return request<FinanceReport>(`/api/Finance/report?${qs.toString()}`);
     },
 
