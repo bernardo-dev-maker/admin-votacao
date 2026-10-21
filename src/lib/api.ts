@@ -93,13 +93,16 @@ export const api = {
     },
 
     // ── Daily Summary ──
-    // ── Daily Summary ──
     async getDailySummary(
         date?: string,
         operatorUserId?: string,
     ): Promise<DailySummary> {
         const qs = new URLSearchParams();
-        if (date) qs.set('date', date);
+
+        // Se a data não for passada, usa a data local do browser (formato YYYY-MM-DD)
+        const dataFinal = date || new Date().toLocaleDateString('sv-SE'); // 'sv-SE' dá YYYY-MM-DD
+        qs.set('date', dataFinal);
+
         if (operatorUserId) qs.set('operatorUserId', operatorUserId);
 
         // Adiciona o fuso horário do utilizador
@@ -108,7 +111,7 @@ export const api = {
 
         const query = qs.toString();
         return request<DailySummary>(
-            `/api/Finance/daily-summary${query ? '?' + query : ''}`,
+            `/api/Finance/daily-summary?${query}`,
         );
     },
 
