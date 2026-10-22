@@ -26,18 +26,21 @@ export function formatDate(iso: string | null): string {
 }
 
 /**
- * Formata data e hora (YYYY-MM-DDTHH:MM → DD/MM/YYYY HH:MM)
+ * Formata data e hora (Ajustado para o fuso horário local da máquina)
  */
 export function formatDateTime(iso: string | null): string {
     if (!iso) return '—';
-    const d = new Date(iso);
+
+    // Garante que o JavaScript entende o formato UTC caso venha sem o indicativo do servidor
+    const isoCorrigido = iso.endsWith('Z') || iso.includes('+') || iso.includes('-', 10) ? iso : iso + 'Z';
+    const d = new Date(isoCorrigido);
+
     return d.toLocaleString('pt-BR', {
         day: '2-digit',
         month: '2-digit',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
-        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
 }
 
