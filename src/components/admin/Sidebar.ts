@@ -47,7 +47,7 @@ export function Sidebar(options: SidebarOptions): HTMLElement {
     logo.className = 'p-4 border-b border-arena-800 flex items-center justify-center gap-2 min-h-[72px]';
     logo.innerHTML = collapsed
         ? `<span class="text-2xl">🎤</span>`
-        : `<span class="text-2xl">🎤</span><span class="font-bold text-trofeu-500 tracking-wide">RRPL</span>`;
+        : `<span class="text-2xl">🎤</span><span class="font-bold text-trofeu-500 tracking-wide">BDC</span>`;
 
     // ── Menu ──
     const nav = document.createElement('nav');

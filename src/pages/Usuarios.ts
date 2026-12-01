@@ -459,7 +459,7 @@ function abrirModalCriar(content: HTMLElement, filtroRole: string): void {
     const emailInput = Input({
         label: 'Email',
         type: 'email',
-        placeholder: 'exemplo@rrpl.com',
+        placeholder: 'exemplo@bdc.com',
         required: true,
     });
 

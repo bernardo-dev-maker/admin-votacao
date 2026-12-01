@@ -1260,32 +1260,12 @@ function gerarCertificadoCampeao(
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(72);
     doc.setTextColor(220, 220, 220); // quase branco
-    doc.text('RRPL', CENTER_X, 155, { align: 'center', angle: -30 });
+    doc.text('BDC', CENTER_X, 155, { align: 'center', angle: -30 });
     doc.setTextColor(230, 230, 230);        // ← segundo mais claro (efeito profundidade)
-    doc.text('RRPL', CENTER_X, 240, { align: 'center', angle: -30 });
+    doc.text('BDC', CENTER_X, 240, { align: 'center', angle: -30 });
 
-    // ═══════════════════════════════════════════════════════
-    // MARCA D'ÁGUA — VERSÃO IMAGEM (descomenta quando tiver PNG)
-    // ═══════════════════════════════════════════════════════
-    // Coloca o arquivo em: admin/public/assets/microfone.png
-    // O Vite serve como: /assets/microfone.png
-    //
-    // try {
-    //   doc.setGState(doc.GState({ opacity: 0.08 }));
-    //   doc.addImage(
-    //     '/assets/microfone.png',
-    //     'PNG',
-    //     CENTER_X - 40, 120,   // x, y (canto sup esq da img)
-    //     80, 80,                // largura, altura
-    //     undefined,
-    //     'FAST'
-    //   );
-    //   doc.setGState(doc.GState({ opacity: 1 }));
-    // } catch { /* fallback silencioso */ }
+   
 
-    // ────────────────────────────────────────────────────────
-    // 2. MOLDURA DUPLA
-    // ────────────────────────────────────────────────────────
     // Externa (grossa)
     doc.setDrawColor(180, 140, 60); // dourado discreto
     doc.setLineWidth(1.2);
@@ -1522,7 +1502,7 @@ function gerarCertificadoCampeao(
     doc.setFontSize(8);
     doc.setTextColor(150, 150, 150);
     doc.text(
-        `Emitido pelo sistema RRPL · ${dataLonga}`,
+        `Emitido pelo sistema BDC · ${dataLonga}`,
         CENTER_X,
         FOOTER_Y,
         { align: 'center' },

@@ -252,7 +252,7 @@ function abrirModalCriar(): void {
     const nameInput = Input({
         label: 'Nome do evento',
         type: 'text',
-        placeholder: 'Ex: Final RRPL 2026',
+        placeholder: 'Ex: Final BDC 2026',
         required: true,
     });
 
